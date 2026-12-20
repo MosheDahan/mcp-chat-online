@@ -48,7 +48,7 @@ async function runCalls(calls, used) {
 // 1. עד 10 שאלות בדקה מכל מחשב
 const limit = rateLimit({
   windowMs: 60 * 1000,
-  limit: 3,
+  limit: 7,
   message: { error: 'יותר מדי שאלות. חכו דקה' }
 })
 
@@ -59,6 +59,11 @@ function checkCode(req, res, next) {
   }
   next()
 }
+
+// כמה שאלות היום, לכל האת ביחד
+const MAX_PER_DAY = 200
+let day = ''
+let count = 0
 
 const app = express()
 app.set('trust proxy', 1)
@@ -74,6 +79,17 @@ app.post('/chat', limit, checkCode, async (req, res) => {
     return res.status(400).json({ error: 'השאלה ארוכה מדי. עד 300 תווים' })
   }
 
+  // יום חדש? מתחילים לספור מאפס
+  const today = new Date().toDateString()
+  if (today !== day) {
+    day =today
+    count = 0
+  }
+  if (count >= MAX_PER_DAY) {
+    return res.status(429).json({ error: 'נגמרו השאלות להיום נסו מחר'})
+  }
+  count++
+
   const used = []
   let reply = await askAI(question, lastId || undefined)
 
@@ -87,6 +103,11 @@ app.post('/chat', limit, checkCode, async (req, res) => {
 
   const answer = reply.output_text || 'לא הצלחתי לענות. נסו לשאול אחרת'
   res.json({ answer, used, lastId: reply.id })
+})
+
+// בודקים שהשרת חי
+app.get('/health', (req, res) => {
+  res.json({ ok: true, tools:tools.length, today: count })
 })
 
 // כל שגיאה מגיעה לכאן

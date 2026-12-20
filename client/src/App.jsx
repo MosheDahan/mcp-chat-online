@@ -90,6 +90,7 @@ export default function App() {
     <main>
       <header>
         <h1>העוזר של החנות</h1>
+        {code && <button onClick={() => logout('')}>יציאה</button>}
       </header>
 
       {!code && <Login onLogin={login} error={loginError} />}
@@ -113,7 +114,8 @@ export default function App() {
               maxLength={300}
               placeholder="שאלו על הלקוחות, המוצרים או ההזמנות"
             />
-            <button disabled={loading}>שליחה</button>
+            <small className='count'>{text.length}/300</small>
+            <button disabled={loading || !text.trim()}>שליחה</button>
           </form>
         </>
       )}

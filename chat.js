@@ -48,7 +48,7 @@ async function runCalls(calls, used) {
 // 1. עד 10 שאלות בדקה מכל מחשב
 const limit = rateLimit({
   windowMs: 60 * 1000,
-  limit: 10,
+  limit: 3,
   message: { error: 'יותר מדי שאלות. חכו דקה' }
 })
 

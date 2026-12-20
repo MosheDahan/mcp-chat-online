@@ -1,0 +1,23 @@
+{
+  "name": "mcp-day5",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "api": "node --watch api.js",
+    "chat": "node --watch chat.js",
+    "reset": "node reset.js",
+    "build": "npm install --prefix client --include=dev && npm run build --prefix client",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.9.0",
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@modelcontextprotocol/server": "^2.5.0",
+    "@neondatabase/serverless": "^1.2.2",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "zod": "^4.6.7"
+  }
+}

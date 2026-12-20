@@ -101,6 +101,10 @@ app.post('/chat', limit, checkCode, async (req, res) => {
     reply = await askAI(results, reply.id)
   }
 
+  // ללוג: מתי, ואילו כלים. בלי השאלה עצמה
+  const time = new Date().toDateString('he-IL')
+  console.log(time, 'שאלה', count, 'כלים:', used.join(', ') || 'אין')
+
   const answer = reply.output_text || 'לא הצלחתי לענות. נסו לשאול אחרת'
   res.json({ answer, used, lastId: reply.id })
 })
